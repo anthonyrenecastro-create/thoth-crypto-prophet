@@ -2,6 +2,7 @@ services:
   - type: web
     name: thoth-crypto-prophet
     runtime: node
+    plan: free
     repo: https://github.com/anthonyrenecastro-create/thoth-crypto-prophet
     branch: main
     buildCommand: npm ci && npm run build
@@ -21,6 +22,6 @@ services:
       - key: STRIPE_PAYMENT_LINK
         sync: false
       - key: COOKIE_SECRET
-        sync: false
+        generateValue: true
       - key: STRIPE_WEBHOOK_SECRET
         sync: false
